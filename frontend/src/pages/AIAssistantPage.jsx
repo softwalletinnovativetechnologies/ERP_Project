@@ -37,14 +37,18 @@ const AIAssistantPage = () => {
     setLoading(true);
     setError(null);
 
-    // Demo Mode Logic
-    const lowerMsg = messageText.toLowerCase();
-    const response = DEMO_FAQ[lowerMsg] || "I'm currently in demo mode. Please ask about product creation, leave applications, sales order workflows, or attendance.";
-
-    setTimeout(() => {
-      setMessages((prev) => [...prev, { role: 'assistant', content: response }]);
+    try {
+      const response = await axios.post('/api/ai/chat', { message: messageText });
+      setMessages((prev) => [...prev, { role: 'assistant', content: response.data.response }]);
+    } catch (err) {
+      console.error('AI API Error:', err);
+      // Fallback to Demo Mode
+      const lowerMsg = messageText.toLowerCase();
+      const demoResponse = DEMO_FAQ[lowerMsg] || "I'm currently in demo mode. Please ask about product creation, leave applications, sales order workflows, or attendance.";
+      setMessages((prev) => [...prev, { role: 'assistant', content: demoResponse }]);
+    } finally {
       setLoading(false);
-    }, 600);
+    }
   };
 
   return (
@@ -57,9 +61,6 @@ const AIAssistantPage = () => {
         </div>
       </div>
 
-      <div className="mb-4 p-3 bg-amber-900/20 border border-amber-500/50 rounded-xl text-amber-400 text-sm flex items-center gap-2">
-        <Info size={16} /> AI provider not configured. Demo guidance mode is active.
-      </div>
 
       <div className="flex-1 bg-[#1E293B] border border-[#334155] rounded-2xl p-6 overflow-y-auto mb-6 space-y-4">
         {messages.map((msg, idx) => (
