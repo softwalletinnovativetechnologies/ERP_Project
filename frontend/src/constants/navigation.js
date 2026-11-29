@@ -1,7 +1,7 @@
 import { LayoutDashboard, Users, Building2, CalendarClock, FileText, ClipboardList, ShoppingCart, Package, History, Settings, BarChart2, Briefcase, Bell, Megaphone, BarChart, ShieldCheck, MessageSquare } from 'lucide-react';
 
 export const navLinks = [
-  { name: 'Dashboard', path: '/', icon: LayoutDashboard },
+  { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
   { name: 'Employees', path: '/employees', icon: Users },
   { name: 'Departments', path: '/departments', icon: Building2 },
   { name: 'Attendance', path: '/attendance', icon: CalendarClock },
