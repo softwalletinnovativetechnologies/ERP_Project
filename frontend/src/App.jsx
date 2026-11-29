@@ -53,7 +53,8 @@ import {
   InvoiceDetails,
   InvoiceForm,
   BusinessIntelligencePage,
-  WorkflowManagement
+  WorkflowManagement,
+  AIAssistantPage
 } from './pages';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -161,6 +162,7 @@ const App = () => {
               <Route element={<RoleBasedRoute allowedRoles={['SUPER_ADMIN', 'HR_MANAGER', 'FINANCE_MANAGER', 'SALES_MANAGER', 'INVENTORY_MANAGER', 'EMPLOYEE']} />}>
                 <Route path="workflows" element={<WorkflowManagement />} />
                 <Route path="collaboration" element={<Collaboration />} />
+                <Route path="ai-assistant" element={<AIAssistantPage />} />
               </Route>
 
               <Route element={<RoleBasedRoute allowedRoles={['SUPER_ADMIN']} />}>

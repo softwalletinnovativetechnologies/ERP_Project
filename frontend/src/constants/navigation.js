@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, Building2, CalendarClock, FileText, ClipboardList, ShoppingCart, Package, History, Settings, BarChart2, Briefcase, Bell, Megaphone, BarChart, ShieldCheck, MessageSquare } from 'lucide-react';
+import { LayoutDashboard, Users, Building2, CalendarClock, FileText, ClipboardList, ShoppingCart, Package, History, Settings, BarChart2, Briefcase, Bell, Megaphone, BarChart, ShieldCheck, MessageSquare, Bot } from 'lucide-react';
 
 export const navLinks = [
   { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
@@ -33,4 +33,5 @@ export const navLinks = [
   { name: 'Business Intelligence', path: '/analytics', icon: BarChart2 },
   { name: 'Workflow Automation', path: '/workflows', icon: ShieldCheck },
   { name: 'Collaboration', path: '/collaboration', icon: MessageSquare },
+  { name: 'AI ERP Assistant', path: '/ai-assistant', icon: Bot },
 ];

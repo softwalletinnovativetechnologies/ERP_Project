@@ -54,6 +54,7 @@ app.use('/api/dashboards', require('./routes/dashboardRoutes'));
 app.use('/api/analytics', require('./routes/analyticsRoutes'));
 app.use('/api/workflows', require('./routes/workflowRoutes'));
 app.use('/api/collaboration', require('./routes/collaborationRoutes'));
+app.use('/api/ai', require('./routes/aiRoutes'));
 
 // Serve uploaded files statically (restricted or authenticated if needed)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
