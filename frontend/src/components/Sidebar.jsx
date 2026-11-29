@@ -15,22 +15,22 @@ const rolePermissions = {
   HR_MANAGER: [
     'Dashboard', 'Employees', 'Departments', 'Attendance', 'Attendance History', 'Attendance Management', 'Attendance Report',
     'Leaves', 'Apply Leave', 'Tasks', 'Projects',
-    'Notifications', 'Announcements', 'Reports', 'Business Intelligence', 'Workflow Automation'
+    'Notifications', 'Announcements', 'Reports', 'Business Intelligence', 'Workflow Automation', 'Collaboration'
   ],
   FINANCE_MANAGER: [
     'Dashboard', 'Sales', 'Customers', 'Quotations', 'Finance', 'Income', 'Expenses', 'Transactions', 'Invoices',
-    'Notifications', 'Reports', 'Business Intelligence', 'Workflow Automation'
+    'Notifications', 'Reports', 'Business Intelligence', 'Workflow Automation', 'Collaboration'
   ],
   SALES_MANAGER: [
-    'Dashboard', 'Sales', 'Customers', 'Quotations', 'Notifications', 'Reports', 'Business Intelligence', 'Workflow Automation'
+    'Dashboard', 'Sales', 'Customers', 'Quotations', 'Notifications', 'Reports', 'Business Intelligence', 'Workflow Automation', 'Collaboration'
   ],
   INVENTORY_MANAGER: [
     'Dashboard', 'Inventory', 'Products', 'Categories', 'Suppliers', 'Stock Management', 'Stock History', 'Low Stock Alerts',
-    'Notifications', 'Reports', 'Business Intelligence', 'Workflow Automation'
+    'Notifications', 'Reports', 'Business Intelligence', 'Workflow Automation', 'Collaboration'
   ],
   EMPLOYEE: [
     'Dashboard', 'Attendance', 'Attendance History', 'Leaves', 'Apply Leave', 'Tasks', 'Projects',
-    'Notifications', 'Announcements', 'Workflow Automation'
+    'Notifications', 'Announcements', 'Workflow Automation', 'Collaboration'
   ],
 };
 

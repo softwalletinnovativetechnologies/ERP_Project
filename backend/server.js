@@ -1,11 +1,21 @@
 const express = require('express');
+const http = require('http');
+const { Server } = require('socket.io');
 const path = require('path');
 const helmet = require('helmet');
 const cors = require('cors');
 const config = require('./config/env');
 const connectDB = require('./config/db');
+const configureSockets = require('./sockets/collaborationSocket');
 
 const app = express();
+const server = http.createServer(app);
+const io = new Server(server, {
+  cors: {
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE']
+  }
+});
 
 // Connect to Database
 connectDB();
@@ -14,6 +24,9 @@ connectDB();
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
+
+// Configure Sockets
+configureSockets(io);
 
 // Routes
 app.use('/api/auth', require('./routes/authRoutes'));
@@ -40,6 +53,7 @@ app.use('/api/reports', require('./routes/reportRoutes'));
 app.use('/api/dashboards', require('./routes/dashboardRoutes'));
 app.use('/api/analytics', require('./routes/analyticsRoutes'));
 app.use('/api/workflows', require('./routes/workflowRoutes'));
+app.use('/api/collaboration', require('./routes/collaborationRoutes'));
 
 // Serve uploaded files statically (restricted or authenticated if needed)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
@@ -60,8 +74,10 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: 'Internal Server Error' });
 });
 
-app.listen(config.PORT, () => {
-  console.log(`Server running on port ${config.PORT}`);
-});
+if (process.env.NODE_ENV !== 'test') {
+  server.listen(config.PORT, () => {
+    console.log(`Server running on port ${config.PORT}`);
+  });
+}
 
-module.exports = app;
+module.exports = { app, server, io };

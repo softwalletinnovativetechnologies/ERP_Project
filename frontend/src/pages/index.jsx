@@ -560,3 +560,5 @@ export { TaskDetails } from './TaskDetails';
 export { default as BusinessIntelligencePage } from './BusinessIntelligencePage';
 export { TaskBoard } from './TaskBoard';
 export { default as WorkflowManagement } from './WorkflowManagement';
+export { default as Collaboration } from '../components/Collaboration';
+export { default as DiscussionBox } from '../components/DiscussionBox';

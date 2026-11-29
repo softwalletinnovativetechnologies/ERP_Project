@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Briefcase, ArrowLeft, Edit, Trash2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import DiscussionBox from '../components/DiscussionBox';
 
 export const ProjectDetails = () => {
   const { id } = useParams();
@@ -62,7 +63,8 @@ export const ProjectDetails = () => {
       <button onClick={() => navigate('/projects')} className="flex items-center gap-2 text-[#94A3B8] hover:text-[#FFFFFF] mb-6">
         <ArrowLeft size={18} /> Back to Projects
       </button>
-      <div className="bg-[#172554] p-8 rounded-2xl border border-[#334155]">
+      <div className="space-y-6">
+        <div className="bg-[#172554] p-8 rounded-2xl border border-[#334155]">
         <div className="flex justify-between items-start">
           <div>
             <h1 className="text-3xl font-bold text-[#FFFFFF]">{project.name}</h1>
@@ -85,6 +87,8 @@ export const ProjectDetails = () => {
             <p className="text-lg font-semibold">{project.progress || 0}%</p>
           </div>
         </div>
+      </div>
+      <DiscussionBox targetType="Project" targetId={id} />
       </div>
     </div>
   );

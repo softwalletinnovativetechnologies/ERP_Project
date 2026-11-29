@@ -3,8 +3,10 @@ const config = require('./env');
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(config.MONGO_URI);
-    console.log('MongoDB connected successfully');
+    if (mongoose.connection.readyState === 0) {
+      await mongoose.connect(config.MONGO_URI);
+      console.log('MongoDB connected successfully');
+    }
   } catch (error) {
     console.error('MongoDB connection error:', error.message);
     process.exit(1);

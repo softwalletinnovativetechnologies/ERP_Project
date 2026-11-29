@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { MessageSquare, CheckCircle2, ArrowLeft } from 'lucide-react';
+import DiscussionBox from '../components/DiscussionBox';
 
 export const TaskDetails = () => {
   const { id } = useParams();
@@ -74,6 +75,7 @@ export const TaskDetails = () => {
           ))}
         </div>
       </div>
+      <DiscussionBox targetType="Task" targetId={id} />
     </div>
   );
 };

@@ -6,6 +6,8 @@ import {
   AnnouncementList,
   ReportsDashboard,
   ActivityLogsPage,
+  Collaboration,
+  DiscussionBox,
   Employees,
   EmployeeForm,
   EmployeeDetails,
@@ -58,13 +60,15 @@ import Register from './pages/Register';
 import Unauthorized from './pages/Unauthorized';
 import HomePage from './pages/HomePage';
 import { AuthProvider } from './context/AuthContext';
+import { SocketProvider } from './context/SocketContext';
 import { ProtectedRoute, RoleBasedRoute } from './components/ProtectedRoute';
 
 const App = () => {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
+      <SocketProvider>
+        <BrowserRouter>
+          <Routes>
           {/* Public Home, Login & Register Routes */}
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<Login />} />
@@ -156,6 +160,7 @@ const App = () => {
 
               <Route element={<RoleBasedRoute allowedRoles={['SUPER_ADMIN', 'HR_MANAGER', 'FINANCE_MANAGER', 'SALES_MANAGER', 'INVENTORY_MANAGER', 'EMPLOYEE']} />}>
                 <Route path="workflows" element={<WorkflowManagement />} />
+                <Route path="collaboration" element={<Collaboration />} />
               </Route>
 
               <Route element={<RoleBasedRoute allowedRoles={['SUPER_ADMIN']} />}>
@@ -163,8 +168,9 @@ const App = () => {
               </Route>
             </Route>
           </Route>
-        </Routes>
-      </BrowserRouter>
+          </Routes>
+        </BrowserRouter>
+      </SocketProvider>
     </AuthProvider>
   );
 };
